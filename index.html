@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>JustJava - API Developer Portal</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet"/>
+    <style type="text/tailwindcss">
+        :root {
+            --background-color: #0F172A;
+            --surface-color: #1E293B;
+            --primary-color: #3B82F6;
+            --primary-hover-color: #2563EB;
+            --text-primary: #E2E8F0;
+            --text-secondary: #94A3B8;
+            --border-color: #334155;
+            --input-background: #334155;
+            --input-border: #475569;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--background-color);
+            color: var(--text-primary);
+        }
+        .card {
+            background-color: var(--surface-color);
+            border-radius: 0.75rem;
+        }
+        .btn-primary {
+            background-color: var(--primary-color);
+            color: white;
+        }
+        .btn-primary:hover {
+            background-color: var(--primary-hover-color);
+        }
+        .nav-item.active {
+            background-color: var(--primary-color);
+            color: white;
+        }
+        .nav-item {
+            color: var(--text-secondary);
+        }
+        .nav-item:hover {
+            background-color: var(--border-color);
+            color: var(--text-primary);
+        }
+        .search-input {
+            background-color: var(--input-background);
+            border: 1px solid var(--input-border);
+            color: var(--text-primary);
+        }
+        .search-input::placeholder {
+            color: var(--text-secondary);
+        }
+        .code-block {
+            background-color: var(--background-color);
+            border: 1px solid var(--border-color);
+        }
+        .token {
+            background-color: var(--border-color);
+        }
+        .playground .tabs button.active {
+           background-color: var(--primary-color);
+           color: white;
+        }
+        .playground .tabs button {
+            background-color: var(--surface-color);
+            color: var(--text-secondary);
+        }
+        
+        /* Animation styles */
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+        .float-animation {
+            animation: float 6s ease-in-out infinite;
+        }
+        .gradient-text {
+            background: linear-gradient(90deg, #3B82F6, #8B5CF6);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        .hover-grow {
+            transition: transform 0.3s ease;
+        }
+        .hover-grow:hover {
+            transform: scale(1.03);
+        }
+        .fade-in {
+            opacity: 0;
+            animation: fadeIn 0.5s ease-in forwards;
+        }
+        @keyframes fadeIn {
+            to { opacity: 1; }
+        }
+        .api-card:hover {
+            border-color: var(--primary-color);
+            box-shadow: 0 4px 20px rgba(59, 130, 246, 0.2);
+        }
+        .category-chip {
+            transition: all 0.2s ease;
+        }
+        .category-chip:hover {
+            background-color: var(--primary-color);
+            color: white;
+        }
+    </style>
+</head>
+<body class="bg-[var(--background-color)]">
+    <div class="min-h-screen">
+        <header class="fixed top-0 left-0 right-0 z-50 bg-[var(--background-color)]/80 backdrop-blur-sm">
+            <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex items-center justify-between h-20 border-b border-[var(--border-color)]">
+                    <div class="flex items-center space-x-3">
+                        <img alt="JustJava logo" src="/image/justjavaLogo.svg" class="w-8 h-8"/>
+                        <span class="text-2xl font-bold text-white">JustJava</span>
+                    </div>
+                    <div class="flex items-center space-x-4">
+                        <button class="text-gray-400 hover:text-white">
+                            <span class="material-icons">notifications</span>
+                        </button>
+                        <div class="flex items-center space-x-2">
+                            <img alt="User avatar" class="w-8 h-8 rounded-full" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB4h2En5AU-H9XqDHo4bQpySTY5byiuh2cA6y5--1V4PS_F2jdr0p0cegM34Ot_CsqT_mC6rJPfeR4YAH1D1MBqhC6TEogmYJAAuq6x_42B0aZ1TYSVHtCjS5qhMoLzTLVdhj3hn86hO0kEHntguqqf7fIJSlpUoE7Cu8oee0h_-o8aM2j38KLJFfAQnPHoeEErCiCHRsjgbEyzcvnXPGzuXOdbUZeIplE3MGWnCyB7CxqvyzRspinJ7WdItGbo9ZtxRxNz_3VvS1o"/>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <main class="pt-20">
+            <!-- Hero Search Section -->
+            <section class="relative isolate overflow-hidden pt-12 pb-5">
+                <div aria-hidden="true" class="absolute inset-x-0 -top-40 -z-10 transform-gpu overflow-hidden blur-3xl sm:-top-80">
+                    <div class="relative left-[calc(50%-11rem)] aspect-[1155/678] w-[36.125rem] -translate-x-1/2 rotate-[30deg] bg-gradient-to-tr from-[#ff80b5] to-[#9089fc] opacity-30 sm:left-[calc(50%-30rem)] sm:w-[72.1875rem]" style="clip-path: polygon(74.1% 44.1%, 100% 61.6%, 97.5% 26.9%, 85.5% 0.1%, 80.7% 2%, 72.5% 32.5%, 60.2% 62.4%, 52.4% 68.1%, 47.5% 58.3%, 45.2% 34.5%, 27.5% 76.7%, 0.1% 64.9%, 17.9% 100%, 27.6% 76.8%, 76.1% 97.7%, 74.1% 44.1%)"></div>
+                </div>
+                
+                <div class="mx-auto max-w-7xl px-6 lg:px-8 py-12 sm:py-16">
+                    <div class="text-center mb-12">
+                        <h1 class="text-4xl font-bold tracking-tight text-white sm:text-5xl">
+                            Discover & Integrate <span class="gradient-text">Powerful APIs</span>
+                        </h1>
+                        <p class="mt-4 text-lg leading-8 text-[var(--text-secondary)] max-w-2xl mx-auto">
+                            Explore our collection of production-ready APIs to accelerate your development
+                        </p>
+                    </div>
+
+                    <!-- Search Box -->
+                    <div class="max-w-3xl mx-auto fade-in" style="animation-delay: 0.2s">
+                        <div class="relative">
+                            <span class="material-icons absolute left-4 top-1/2 -translate-y-1/2 text-[var(--text-secondary)]">search</span>
+                            <input 
+                                class="search-input w-full pl-12 pr-4 py-4 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500 text-base placeholder-[var(--text-secondary)]" 
+                                placeholder="Search APIs by name, category, or functionality..." 
+                                type="text"
+                                id="apiSearch"
+                            />
+                            <button class="absolute right-2 top-1/2 -translate-y-1/2 btn-primary px-4 py-2 rounded-lg text-sm font-medium flex items-center">
+                                <span class="material-icons mr-1 text-sm">search</span>
+                                Search
+                            </button>
+                        </div>
+                        
+                        <!-- Quick Filters -->
+                        <div class="flex flex-wrap justify-center gap-2 mt-6">
+                            <button class="category-chip px-3 py-1 rounded-full text-xs font-medium bg-[var(--border-color)] text-[var(--text-primary)]">
+                                All APIs
+                            </button>
+                            <button class="category-chip px-3 py-1 rounded-full text-xs font-medium bg-[var(--border-color)] text-[var(--text-primary)]">
+                                Authentication
+                            </button>
+                            <button class="category-chip px-3 py-1 rounded-full text-xs font-medium bg-[var(--border-color)] text-[var(--text-primary)]">
+                                Payments
+                            </button>
+                            <button class="category-chip px-3 py-1 rounded-full text-xs font-medium bg-[var(--border-color)] text-[var(--text-primary)]">
+                                Data
+                            </button>
+                            <button class="category-chip px-3 py-1 rounded-full text-xs font-medium bg-[var(--border-color)] text-[var(--text-primary)]">
+                                AI/ML
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Featured APIs Section -->
+            <section class="pb-16">
+                <div class="max-w-7xl mx-auto px-6 lg:px-8">
+                    <div class="flex justify-between items-center mb-8">
+                        <h2 class="text-2xl font-bold text-white">Featured APIs</h2>
+                        <div class="flex items-center space-x-2">
+                            <button class="text-[var(--text-secondary)] hover:text-white">
+                                <span class="material-icons">chevron_left</span>
+                            </button>
+                            <button class="text-[var(--text-secondary)] hover:text-white">
+                                <span class="material-icons">chevron_right</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                        <!-- API Card 1 -->
+                        <div class="card p-6 border border-[var(--border-color)] hover-grow api-card transition-all duration-300 fade-in" style="animation-delay: 0.3s">
+                            <div class="flex items-start mb-4">
+                                <div class="flex items-center justify-center h-10 w-10 rounded-lg bg-blue-500/20 text-blue-400 mr-3">
+                                    <span class="material-icons">fingerprint</span>
+                                </div>
+                                <div>
+                                    <h3 class="text-xl font-semibold text-white">Auth API</h3>
+                                    <div class="flex items-center mt-1">
+                                        <span class="inline-block px-2 py-0.5 text-xs font-bold text-white bg-green-600 rounded mr-2">REST</span>
+                                        <span class="text-xs text-[var(--text-secondary)]">v2.1.5</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <p class="text-sm text-[var(--text-secondary)] mb-4">
+                                Secure authentication and user management with OAuth 2.0 and OpenID Connect support.
+                            </p>
+                            <div class="flex flex-wrap gap-2 mb-4">
+                                <span class="inline-flex items-center px-2 py-0.5 rounded text-xs font-medium bg-blue-900/30 text-blue-400">
+                                    Authentication
+                                </span>
+                                <span class="inline-flex items-center px-2 py-0.5 rounded text-xs font-medium bg-purple-900/30 text-purple-400">
+                                    Security
+                                </span>
+                            </div>
+                            <div class="flex justify-between items-center pt-4 border-t border-[var(--border-color)]">
+                                <div class="flex items-center">
+                                    <span class="material-icons text-yellow-400 text-sm mr-1">star</span>
+                                    <span class="text-xs text-[var(--text-secondary)]">4.9 (128 reviews)</span>
+                                </div>
+                                <a href="feauturedApi.html" class="text-sm font-medium text-blue-400 hover:text-blue-300 flex items-center">
+                                    Explore <span class="material-icons ml-1 text-sm">chevron_right</span>
+                                </a>
+                            </div>
+                        </div>
+
+                        <!-- API Card 2 -->
+                        <div class="card p-6 border border-[var(--border-color)] hover-grow api-card transition-all duration-300 fade-in" style="animation-delay: 0.4s">
+                            <div class="flex items-start mb-4">
+                                <div class="flex items-center justify-center h-10 w-10 rounded-lg bg-purple-500/20 text-purple-400 mr-3">
+                                    <span class="material-icons">payments</span>
+                                </div>
+                                <div>
+                                    <h3 class="text-xl font-semibold text-white">Payments API</h3>
+                                    <div class="flex items-center mt-1">
+                                        <span class="inline-block px-2 py-0.5 text-xs font-bold text-white bg-green-600 rounded mr-2">REST</span>
+                                        <span class="text-xs text-[var(--text-secondary)]">v1.3.2</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <p class="text-sm text-[var(--text-secondary)] mb-4">
+                                Process payments, manage subscriptions, and handle global transactions with ease.
+                            </p>
+                            <div class="flex flex-wrap gap-2 mb-4">
+                                <span class="inline-flex items-center px-2 py-0.5 rounded text-xs font-medium bg-purple-900/30 text-purple-400">
+                                    Payments
+                                </span>
+                                <span class="inline-flex items-center px-2 py-0.5 rounded text-xs font-medium bg-green-900/30 text-green-400">
+                                    Finance
+                                </span>
+                            </div>
+                            <div class="flex justify-between items-center pt-4 border-t border-[var(--border-color)]">
+                                <div class="flex items-center">
+                                    <span class="material-icons text-yellow-400 text-sm mr-1">star</span>
+                                    <span class="text-xs text-[var(--text-secondary)]">4.8 (94 reviews)</span>
+                                </div>
+                                <a href="feauturedApi.html" class="text-sm font-medium text-blue-400 hover:text-blue-300 flex items-center">
+                                    Explore <span class="material-icons ml-1 text-sm">chevron_right</span>
+                                </a>
+                            </div>
+                        </div>
+
+                        <!-- API Card 3 -->
+                        <div class="card p-6 border border-[var(--border-color)] hover-grow api-card transition-all duration-300 fade-in" style="animation-delay: 0.5s">
+                            <div class="flex items-start mb-4">
+                                <div class="flex items-center justify-center h-10 w-10 rounded-lg bg-green-500/20 text-green-400 mr-3">
+                                    <span class="material-icons">data_object</span>
+                                </div>
+                                <div>
+                                    <h3 class="text-xl font-semibold text-white">Data API</h3>
+                                    <div class="flex items-center mt-1">
+                                        <span class="inline-block px-2 py-0.5 text-xs font-bold text-white bg-green-600 rounded mr-2">REST</span>
+                                        <span class="text-xs text-[var(--text-secondary)]">v3.0.1</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <p class="text-sm text-[var(--text-secondary)] mb-4">
+                                Powerful data storage and querying with built-in search, filtering, and analytics.
+                            </p>
+                            <div class="flex flex-wrap gap-2 mb-4">
+                                <span class="inline-flex items-center px-2 py-0.5 rounded text-xs font-medium bg-green-900/30 text-green-400">
+                                    Database
+                                </span>
+                                <span class="inline-flex items-center px-2 py-0.5 rounded text-xs font-medium bg-blue-900/30 text-blue-400">
+                                    Storage
+                                </span>
+                            </div>
+                            <div class="flex justify-between items-center pt-4 border-t border-[var(--border-color)]">
+                                <div class="flex items-center">
+                                    <span class="material-icons text-yellow-400 text-sm mr-1">star</span>
+                                    <span class="text-xs text-[var(--text-secondary)]">4.7 (76 reviews)</span>
+                                </div>
+                                <a href="feauturedApi.html" class="text-sm font-medium text-blue-400 hover:text-blue-300 flex items-center">
+                                    Explore <span class="material-icons ml-1 text-sm">chevron_right</span>
+                                </a>
+                            </div>
+                        </div>
+
+                        <!-- API Card 4 -->
+                        <div class="card p-6 border border-[var(--border-color)] hover-grow api-card transition-all duration-300 fade-in" style="animation-delay: 0.6s">
+                            <div class="flex items-start mb-4">
+                                <div class="flex items-center justify-center h-10 w-10 rounded-lg bg-yellow-500/20 text-yellow-400 mr-3">
+                                    <span class="material-icons">smart_toy</span>
+                                </div>
+                                <div>
+                                    <h3 class="text-xl font-semibold text-white">AI Services</h3>
+                                    <div class="flex items-center mt-1">
+                                        <span class="inline-block px-2 py-0.5 text-xs font-bold text-white bg-green-600 rounded mr-2">REST</span>
+                                        <span class="text-xs text-[var(--text-secondary)]">v1.0.0-beta</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <p class="text-sm text-[var(--text-secondary)] mb-4">
+                                Integrate machine learning models for text analysis, image recognition, and predictions.
+                            </p>
+                            <div class="flex flex-wrap gap-2 mb-4">
+                                <span class="inline-flex items-center px-2 py-0.5 rounded text-xs font-medium bg-yellow-900/30 text-yellow-400">
+                                    AI/ML
+                                </span>
+                                <span class="inline-flex items-center px-2 py-0.5 rounded text-xs font-medium bg-purple-900/30 text-purple-400">
+                                    Beta
+                                </span>
+                            </div>
+                            <div class="flex justify-between items-center pt-4 border-t border-[var(--border-color)]">
+                                <div class="flex items-center">
+                                    <span class="material-icons text-yellow-400 text-sm mr-1">star</span>
+                                    <span class="text-xs text-[var(--text-secondary)]">4.5 (32 reviews)</span>
+                                </div>
+                                <a href="feauturedApi.html" class="text-sm font-medium text-blue-400 hover:text-blue-300 flex items-center">
+                                    Explore <span class="material-icons ml-1 text-sm">chevron_right</span>
+                                </a>
+                            </div>
+                        </div>
+
+                        <!-- API Card 5 -->
+                        <div class="card p-6 border border-[var(--border-color)] hover-grow api-card transition-all duration-300 fade-in" style="animation-delay: 0.7s">
+                            <div class="flex items-start mb-4">
+                                <div class="flex items-center justify-center h-10 w-10 rounded-lg bg-red-500/20 text-red-400 mr-3">
+                                    <span class="material-icons">email</span>
+                                </div>
+                                <div>
+                                    <h3 class="text-xl font-semibold text-white">Notifications</h3>
+                                    <div class="flex items-center mt-1">
+                                        <span class="inline-block px-2 py-0.5 text-xs font-bold text-white bg-green-600 rounded mr-2">REST</span>
+                                        <span class="text-xs text-[var(--text-secondary)]">v2.4.0</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <p class="text-sm text-[var(--text-secondary)] mb-4">
+                                Send emails, SMS, and push notifications with our unified communication API.
+                            </p>
+                            <div class="flex flex-wrap gap-2 mb-4">
+                                <span class="inline-flex items-center px-2 py-0.5 rounded text-xs font-medium bg-red-900/30 text-red-400">
+                                    Communication
+                                </span>
+                                <span class="inline-flex items-center px-2 py-0.5 rounded text-xs font-medium bg-blue-900/30 text-blue-400">
+                                    Messaging
+                                </span>
+                            </div>
+                            <div class="flex justify-between items-center pt-4 border-t border-[var(--border-color)]">
+                                <div class="flex items-center">
+                                    <span class="material-icons text-yellow-400 text-sm mr-1">star</span>
+                                    <span class="text-xs text-[var(--text-secondary)]">4.6 (58 reviews)</span>
+                                </div>
+                                <a href="feauturedApi.html" class="text-sm font-medium text-blue-400 hover:text-blue-300 flex items-center">
+                                    Explore <span class="material-icons ml-1 text-sm">chevron_right</span>
+                                </a>
+                            </div>
+                        </div>
+
+                        <!-- API Card 6 -->
+                        <div class="card p-6 border border-[var(--border-color)] hover-grow api-card transition-all duration-300 fade-in" style="animation-delay: 0.8s">
+                            <div class="flex items-start mb-4">
+                                <div class="flex items-center justify-center h-10 w-10 rounded-lg bg-indigo-500/20 text-indigo-400 mr-3">
+                                    <span class="material-icons">analytics</span>
+                                </div>
+                                <div>
+                                    <h3 class="text-xl font-semibold text-white">Analytics</h3>
+                                    <div class="flex items-center mt-1">
+                                        <span class="inline-block px-2 py-0.5 text-xs font-bold text-white bg-green-600 rounded mr-2">REST</span>
+                                        <span class="text-xs text-[var(--text-secondary)]">v1.2.3</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <p class="text-sm text-[var(--text-secondary)] mb-4">
+                                Collect, analyze, and visualize your application data in real-time.
+                            </p>
+                            <div class="flex flex-wrap gap-2 mb-4">
+                                <span class="inline-flex items-center px-2 py-0.5 rounded text-xs font-medium bg-indigo-900/30 text-indigo-400">
+                                    Analytics
+                                </span>
+                                <span class="inline-flex items-center px-2 py-0.5 rounded text-xs font-medium bg-purple-900/30 text-purple-400">
+                                    Metrics
+                                </span>
+                            </div>
+                            <div class="flex justify-between items-center pt-4 border-t border-[var(--border-color)]">
+                                <div class="flex items-center">
+                                    <span class="material-icons text-yellow-400 text-sm mr-1">star</span>
+                                    <span class="text-xs text-[var(--text-secondary)]">4.8 (67 reviews)</span>
+                                </div>
+                                <a href="feauturedApi.html" class="text-sm font-medium text-blue-400 hover:text-blue-300 flex items-center">
+                                    Explore <span class="material-icons ml-1 text-sm">chevron_right</span>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="text-center mt-12">
+                        <a href="#" class="inline-flex items-center px-4 py-2 border border-[var(--border-color)] rounded-lg text-sm font-medium text-[var(--text-primary)] hover:border-blue-400 transition-colors">
+                            View all APIs <span class="material-icons ml-1">chevron_right</span>
+                        </a>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script>
+        // Simple search functionality
+        document.getElementById('apiSearch').addEventListener('input', function(e) {
+            const searchTerm = e.target.value.toLowerCase();
+            const apiCards = document.querySelectorAll('.api-card');
+            
+            apiCards.forEach(card => {
+                const title = card.querySelector('h3').textContent.toLowerCase();
+                const description = card.querySelector('p').textContent.toLowerCase();
+                const tags = Array.from(card.querySelectorAll('.inline-flex')).map(tag => tag.textContent.toLowerCase());
+                
+                if (title.includes(searchTerm)) {
+                    card.style.display = 'block';
+                } else if (description.includes(searchTerm)) {
+                    card.style.display = 'block';
+                } else if (tags.some(tag => tag.includes(searchTerm))) {
+                    card.style.display = 'block';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        });
+
+        // Category filter functionality
+        document.querySelectorAll('.category-chip').forEach(chip => {
+            chip.addEventListener('click', function() {
+                // In a real implementation, this would filter the API cards
+                // For this demo, we'll just highlight the selected chip
+                document.querySelectorAll('.category-chip').forEach(c => {
+                    c.classList.remove('bg-[var(--primary-color)]', 'text-white');
+                    c.classList.add('bg-[var(--border-color)]', 'text-[var(--text-primary)]');
+                });
+                this.classList.remove('bg-[var(--border-color)]', 'text-[var(--text-primary)]');
+                this.classList.add('bg-[var(--primary-color)]', 'text-white');
+            });
+        });
+    </script>
+</body>
+</html>
